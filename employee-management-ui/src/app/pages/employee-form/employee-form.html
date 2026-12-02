@@ -1,0 +1,270 @@
+<form class="page-container"
+      #employeeForm = 'ngForm'
+      novalidate
+>
+
+  <!-- Page heading. -->
+  <header class="page-header">
+    <h1>Employee Details</h1>
+    <p>Manage employee information and positions.</p>
+  </header>
+
+  <!-- Form action buttons. -->
+  <div class="top-actions">
+    <button
+      type="button"
+      class="btn btn-save"
+      (click)="saveEmployee()"
+      [hidden]="employeeId !== null"
+      [disabled]="isSaving || isLoading"
+    >
+      {{ isSaving ? 'Saving...' : 'Save' }}
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-update"
+      (click)="updateEmployee()"
+      [hidden]="employeeId === null"
+      [disabled]="isSaving || isLoading"
+    >
+       {{ isSaving ? 'Updating...' : 'Update' }}
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-cancel"
+      (click)="cancelForm()"
+    >
+      Cancel
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-list"
+      (click)="goToList()"
+    >
+      List
+    </button>
+  </div>
+
+  @if (isLoading) {
+  <p>Loading employee information...</p>}
+
+  <!-- Employee information form. -->
+  <section class="form-section">
+    <h2>Employee Information</h2>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          [(ngModel)]="employee.name"
+          #nameInput = 'ngModel' required minlength="2" maxlength="100"
+          placeholder="Enter employee name"
+          [class.invalid-input] = "nameInput.invalid && submitted"
+        />
+
+      @if (nameInput.invalid && submitted) {
+        <small class="error-message">
+          @if (nameInput.errors?.['required']) {
+            Name is required.
+          } @else if (nameInput.errors?.['minlength']) {
+            Name must be at least 2 characters.
+          } @else if (nameInput.errors?.['maxlength']) {
+            Name cannot exceed 100 characters.
+          }
+        </small>
+      }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="employee.email"
+          #emailInput = 'ngModel' required email
+          [class.invalid-input] = "emailInput.invalid && submitted"
+          placeholder="Enter email"
+        />
+        @if (emailInput.invalid && submitted) {
+          <small class="error-message">
+            @if (emailInput.errors?.['required']) {
+              Email is required.
+            } @else if (emailInput.errors?.['email']) {
+               Please enter a valid email address.
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="date_of_birth">Date of Birth</label>
+        <input
+          id="date_of_birth"
+          name="date_of_birth"
+          type="date"
+          [(ngModel)]="employee.date_of_birth"
+          #dobInput = 'ngModel' required
+          [class.invalid-input] = "dobInput.invalid && submitted"
+          [max]="today"
+        />
+        @if (dobInput.invalid && submitted) {
+          <small class="error-message">
+            @if (dobInput.errors?.['required']) {
+              Date of birth is required.
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input
+          id="phone"
+          name="phone"
+          type="text"
+          [(ngModel)]="employee.phone"
+          #phoneInput = 'ngModel' required pattern="^[0-9+() -]{7,20}$"
+          [class.invalid-input] = "phoneInput.invalid && submitted"
+          placeholder="Enter phone number: 09123456789"
+        />
+        @if (phoneInput.invalid && submitted) {
+          <small class="error-message">
+            @if (phoneInput.errors?.['required']) {
+              Phone number is required.
+            } @else if (phoneInput.errors?.['pattern']) {
+              Please enter a valid phone number.
+            }
+          </small>
+        }
+      </div>
+
+      <div class="form-group full-width">
+        <label for="address">Address</label>
+        <textarea
+          id="address"
+          name="address"
+          rows="3"
+          [(ngModel)]="employee.address"
+          #addressInput = 'ngModel' required  minlength="5"
+          [class.invalid-input] = "addressInput.invalid && submitted"
+          placeholder="Enter address"
+        ></textarea>
+        @if (addressInput.invalid && submitted) {
+          <small class="error-message">
+              @if (addressInput.errors?.['required']) {
+                Address is required.
+              } @else if (addressInput.errors?.['minlength']) {
+                Address must be at least 5 characters.
+              }
+            </small>
+            }
+    </div>
+    </div>
+  </section>
+
+  <!-- Dynamic positions table. -->
+  <section class="form-section">
+    <h2>Positions</h2>
+
+    <div class="table-section">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Effective Date</th>
+            <th class="action-column">
+              <button
+                type="button"
+                class="btn btn-add"
+                (click)="addPosition()"
+                aria-label="Add position"
+                title="Add position"
+              >
+                +
+              </button>
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (position of employee.positions; track $index) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="position.name"
+                  [name]="'positionName' + $index"
+                  placeholder="Position name"
+                  [class.invalid-input]="submitted && positionError(position, 'name')"
+                />
+                 @if (submitted && positionError(position, 'name')) {
+                    <small class="error-message">
+                      {{ positionError(position, 'name') }}
+                    </small>
+                  }
+              </td>
+
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="position.description"
+                  [name]="'positionDescription' + $index"
+                  placeholder="Description"
+                  [class.invalid-input]="submitted && positionError(position, 'description')"
+                />
+                 @if (submitted && positionError(position, 'description')) {
+                    <small class="error-message">
+                      {{ positionError(position, 'description') }}
+                    </small>
+                  }
+              </td>
+
+              <td>
+                <input
+                  type="date"
+                  [(ngModel)]="position.effective_date"
+                  [name]="'positionDate' + $index"
+                  [max]="today"
+                  [class.invalid-input]="submitted && positionError(position, 'effective_date')"
+                />
+                 @if (submitted && positionError(position, 'effective_date')) {
+                    <small class="error-message">
+                      {{ positionError(position, 'effective_date') }}
+                    </small>
+                  }
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="btn btn-delete"
+                  (click)="deletePosition($index)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-message">
+                No positions added. Click + to add a position.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</form>

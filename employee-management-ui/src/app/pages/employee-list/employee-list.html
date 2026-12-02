@@ -1,0 +1,187 @@
+
+<div class="employee-page">
+  <div class="page-header">
+    <div>
+      <h2>Employee Management System</h2>
+      <p>Manage employee information and positions.</p>
+    </div>
+    <div class="user-menu">
+      <div class="user-icon">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+        </svg>
+      </div>
+
+      <div class="user-info">
+        <span class="user-name">Admin</span>
+        <span class="user-email">{{ user?.email || 'Loading...' }}</span>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-logout"
+        (click)="logout()"
+      >
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="employee-toolbar">
+    <div class="search-section">
+      <div class="total-count">
+        Total Employees: {{ totalEmployees }}
+      </div>
+
+      <form class="search-form" (ngSubmit)="searchEmployees()">
+        <input
+          type="text"
+          name="searchTerm"
+          [(ngModel)]="searchTerm"
+          placeholder="Search by name, email or phone"
+        />
+
+        <button type="submit" class="btn btn-secondary">
+          Search
+        </button>
+      </form>
+    </div>
+
+    <div class="toolbar-right">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="createEmployee()"
+      >
+        + New
+      </button>
+
+      <div class="pagination">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="previousPage()"
+          [disabled]="currentPage <= 1"
+        >
+          Previous
+        </button>
+
+        <span class="page-info">
+          Page {{ currentPage }} of {{ totalPages }}
+        </span>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="nextPage()"
+          [disabled]="currentPage >= totalPages"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="message">
+      Loading employees...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!isLoading && !errorMessage) {
+    <div class="table-container">
+      <table class="employee-table">
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Date of Birth</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Positions</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (
+            employee of paginatedEmployees;
+            track employee.id;
+            let i = $index
+          ) {
+            <tr>
+              <td>
+                {{ (currentPage - 1) * pageSize + i + 1 }}
+              </td>
+
+              <td>{{ employee.name }}</td>
+
+              <td>{{ employee.email }}</td>
+
+              <td>{{ employee.date_of_birth || '-' }}</td>
+
+              <td>{{ employee.phone || '-' }}</td>
+
+              <td>{{ employee.address || '-' }}</td>
+
+              <td>
+                @if (employee.positions && employee.positions.length > 0) {
+                  @for (position of employee.positions; track position.id) {
+                    <div class="position-item">
+                     {{ position.name }}
+                    </div>
+                  }
+                } @else {
+                  <span>-</span>
+                }
+              </td>
+
+              <td class="action-buttons">
+                <button
+                  type="button"
+                  class="btn btn-edit"
+                  (click)="editEmployee(employee.id)"
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-delete"
+                  (click)="deleteEmployee(employee.id)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="empty-message">
+                No employees found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

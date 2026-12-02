@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+// Root Component
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -7,6 +8,4 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('employee-management-ui');
-}
+export class App {}

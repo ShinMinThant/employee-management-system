@@ -1,59 +1,167 @@
-# EmployeeManagementUi
+# Employee Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.27.
+A full-stack Employee Management System built with **Angular**, **FastAPI**, and **PostgreSQL**. The application provides employee and position management with JWT-based authentication.
 
-## Development server
+## Technology Stack
 
-To start a local development server, run:
+### Frontend
+- Angular 21
+- TypeScript
+- RxJS
+- HTML and CSS
 
-```bash
-ng serve
+### Backend
+- Python
+- FastAPI
+- asyncpg
+- Pydantic Settings
+- JWT Authentication
+
+### Database
+- PostgreSQL
+
+## Project Structure
+
+```text
+employee_managment_system/
+├── employee-management-ui/    # Angular frontend
+│   ├── src/
+│   ├── package.json
+│   └── angular.json
+│
+├── employee_api_asyncpg/      # FastAPI backend
+│   ├── app/
+│   │   ├── auth/
+│   │   ├── routers/
+│   │   ├── utils/
+│   │   ├── sql/
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   └── main.py
+│   ├── requirements.txt
+│   └── create_user.py
+│
+└── README.md
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Features
 
-## Code scaffolding
+- Employee management
+- Position management
+- User authentication with JWT
+- Protected frontend routes
+- Authentication interceptor
+- PostgreSQL database integration
+- REST API built with FastAPI
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Getting Started
 
-```bash
-ng generate component component-name
-```
+### Prerequisites
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Python 3.11 or later
+- Node.js and npm
+- PostgreSQL
+- Git
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 1. Clone the Repository
 
 ```bash
-ng test
+git clone https://github.com/YOUR-USERNAME/employee-management-system.git
+cd employee-management-system
 ```
 
-## Running end-to-end tests
+### 2. Set Up the Backend
 
-For end-to-end (e2e) testing, run:
+Navigate to the backend directory:
 
 ```bash
-ng e2e
+cd employee_api_asyncpg
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Create and activate a virtual environment:
 
-## Additional Resources
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside `employee_api_asyncpg/`:
+
+```env
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_NAME=your_database_name
+DATABASE_USER=your_database_user
+DATABASE_PASSWORD=your_database_password
+
+JWT_SECRET_KEY=your_secret_key
+JWT_ALGORITHM=HS256
+```
+
+Replace the example values with your PostgreSQL credentials and a securely generated JWT secret.
+
+**Never commit your `.env` file or expose your credentials.**
+
+### 4. Run the Backend
+
+From the `employee_api_asyncpg` directory:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Backend API:
+
+```text
+http://127.0.0.1:8000
+```
+
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 5. Set Up the Frontend
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd employee-management-ui
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the Angular development server:
+
+```bash
+npm start
+```
+
+Frontend:
+
+```text
+http://localhost:4200
+```
+
+## API Documentation
+
+FastAPI provides interactive API documentation through Swagger UI:
+
+`http://127.0.0.1:8000/docs`
+
+## License
+
+This project is available for educational and personal portfolio purposes.

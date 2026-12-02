@@ -1,0 +1,54 @@
+
+<div class="login-page">
+  <div class="login-card">
+    <h1>Employee Management System</h1>
+    <p class="subtitle">Sign in to your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          autocomplete="username"
+          (input)="errorMessage = ''; submitted = false"
+        />
+
+         @if (submitted && loginForm.controls.email.hasError('required')) {
+            <small class="field-error">Email is required.</small>
+        } @else if (submitted && loginForm.controls.email.hasError('email')) {
+            <small class="field-error">Enter a valid email address.</small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          (input)="errorMessage = ''; submitted = false"
+        />
+
+         @if (submitted && loginForm.controls.password.hasError('required')) {
+            <small class="field-error">Password is required.</small>
+        }
+
+        @if (errorMessage) {
+            <small class="field-error">{{ errorMessage }}</small>
+        }
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loading "
+      >
+        {{ loading ? 'Signing in...' : 'Login' }}
+      </button>
+    </form>
+  </div>
+</div>
